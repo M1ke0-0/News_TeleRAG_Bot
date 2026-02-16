@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+# Environment variables
+.env
+# Virtual Environment
+venv/
+.venv/
+# Logs
+logs/
+*.log
+# Database
+*.db
+*.db.bak
+# Sessions (Telethon/Pyrogram)
+*.session
+*.session-journal
+# NLTK Data
+nltk_data/
+# IDE
+.idea/
+.vscode/
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml

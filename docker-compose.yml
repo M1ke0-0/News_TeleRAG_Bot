@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    container_name: telerag_app
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+      - ./telerag.db:/app/telerag.db
+    depends_on:
+      - chromadb
+    environment:
+      - RAG_HOST=chromadb
+      - RAG_PORT=8000
+    restart: always
+
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: chromadb
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+    restart: always
+
+volumes:
+  chroma_data:
